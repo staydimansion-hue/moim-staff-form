@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 모임 운영진 모집</title>
+<meta name="description" content="AI 모임과 함께 강의하고 모임을 꾸려갈 운영진을 모집합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;400&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --paper: #ffffff;
+  --ink: #1f2421;
+  --muted: #6b716c;
+  --line: #dedbd3;
+  --accent: #2f5d50;
+  --accent-soft: #e5eeea;
+  --warn: #b0483c;
+  --display: "Gothic A1", "Noto Sans KR", system-ui, sans-serif;
+  --body: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 300 16px/1.7 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+header { padding: 56px 0 28px; }
+.eyebrow { font-size: 13px; letter-spacing: .14em; color: var(--accent); margin: 0 0 14px; }
+h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.25; }
+.lead { margin: 18px 0 0; color: var(--muted); font-size: 16px; }
+
+.cards { display: grid; gap: 12px; margin: 8px 0 40px; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px 22px 18px; }
+.card h2 { font-size: 15px; letter-spacing: .06em; color: var(--accent); margin-bottom: 10px; }
+.card ul { margin: 0; padding-left: 18px; }
+.card li { margin: 4px 0; }
+.card.wide { grid-column: 1 / -1; }
+.card p { margin: 0; }
+
+form { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px clamp(18px, 4vw, 36px) 32px; display: grid; gap: 30px; }
+.section-title { font-size: 20px; padding-top: 6px; border-top: 1px solid var(--line); padding-top: 26px; }
+.section-title:first-child { border-top: 0; padding-top: 0; }
+.field { display: grid; gap: 8px; }
+.field > label, .field > .q { font-weight: 400; font-size: 15px; }
+.req { color: var(--warn); margin-left: 3px; }
+.opt { color: var(--muted); font-size: 13px; margin-left: 6px; }
+.hint { color: var(--muted); font-size: 13px; margin: -2px 0 0; }
+.row2 { display: grid; gap: 10px; grid-template-columns: 140px 1fr; }
+@media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+input[type=text], input[type=tel], input[type=email], select, textarea {
+  width: 100%; min-height: 48px; padding: 11px 13px; border-radius: 6px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font: 300 16px/1.5 var(--body);
+}
+textarea { min-height: 120px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #a3a8a3; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .chip input:focus-visible + span, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; color: var(--ink); background: #fff; cursor: pointer; user-select: none; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.time-block { border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; }
+.time-block h3 { font-size: 15px; }
+.time-block .sub { font-size: 13px; color: var(--muted); }
+
+.field-card { display: grid; gap: 10px; }
+.opt-card { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; cursor: pointer; background: #fff; }
+.opt-card input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); }
+.opt-card b { font-weight: 400; display: block; }
+.opt-card small { color: var(--muted); font-size: 13px; }
+.opt-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
+.consent { background: var(--bg); border-radius: 8px; padding: 16px 18px; font-size: 14px; }
+.consent details summary { cursor: pointer; color: var(--muted); margin-bottom: 6px; }
+.consent table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 13px; }
+.consent th, .consent td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--line); }
+.consent th { font-weight: 400; color: var(--muted); width: 92px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin-top: 10px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: 400 16px var(--body); letter-spacing: .04em; cursor: pointer; box-shadow: none; }
+.btn[disabled] { opacity: .55; cursor: progress; }
+.error { color: var(--warn); font-size: 14px; min-height: 1em; margin: -14px 0 0; }
+.field.invalid input, .field.invalid select, .field.invalid textarea, .field.invalid .time-block, .field.invalid .opt-card { border-color: var(--warn); }
+
+.done { display: none; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 44px 28px; text-align: center; }
+.done h2 { font-size: 26px; margin-bottom: 12px; }
+.done p { color: var(--muted); margin: 0; }
+.demo { display: none; background: #fff6df; border: 1px solid #ecd9a6; color: #6e5a1f; font-size: 13px; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px; }
+footer { color: var(--muted); font-size: 13px; padding: 36px 0 56px; text-align: center; }
+.jump { display: inline-block; margin-top: 18px; color: var(--accent); font-size: 15px; text-decoration: none; border-bottom: 1px solid currentColor; }
+.edit-banner { display: none; background: var(--accent-soft); border: 1px solid #c6d8d1; border-radius: 8px; padding: 14px 16px; font-size: 14px; }
+.edit-banner b { font-weight: 500; }
+.edit-banner button { margin-top: 8px; background: none; border: 0; padding: 0; color: var(--accent); font: 400 14px var(--body); text-decoration: underline; cursor: pointer; }
+input[readonly] { background: var(--bg); color: var(--muted); }
+.lookup { margin-top: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 26px clamp(18px, 4vw, 36px); display: grid; gap: 16px; }
+.lookup h2 { font-size: 20px; }
+.lookup .row2 { grid-template-columns: 1fr 140px; }
+@media (max-width: 420px) { .lookup .row2 { grid-template-columns: 1fr; } }
+.btn.line { background: transparent; color: var(--accent); }
+.result { display: grid; gap: 12px; }
+.entry { border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 10px; font-size: 14px; }
+.entry dl { margin: 0; display: grid; grid-template-columns: 104px 1fr; gap: 6px 12px; }
+.entry dt { color: var(--muted); }
+.entry dd { margin: 0; white-space: pre-wrap; }
+.badge { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow" id="eyebrow">AI 모임 · 운영진 모집</p>
+    <h1>함께 배우고 가르칠<br>운영진을 찾습니다</h1>
+    <p class="lead">모임이 커지면서 주 1~2회 무료 강의와 주 2회 유료 강의를 준비하고 있어요. 개발, 콘텐츠, 자동화 중 잘하는 분야로 강의하고 모임을 같이 꾸려갈 분을 기다립니다.</p>
+    <a class="jump" href="#lookup">이미 신청하셨나요? 신청 내용 확인·수정</a>
+  </header>
+
+  <section class="cards" aria-label="모집 안내">
+    <div class="card">
+      <h2>하는 일</h2>
+      <ul>
+        <li>주 1회 강의 진행과 모임 운영</li>
+        <li>강의 없이 모임 운영만 맡아도 괜찮아요</li>
+        <li>요일과 시간은 조율할 수 있어요</li>
+        <li>평일·주말 중 편한 때를 골라 주세요</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>운영진 특전</h2>
+      <ul>
+        <li>주 1회 무료 이용</li>
+        <li>유료 강의와 모임 무료 참여</li>
+        <li>3개월 동안 운영에 80% 이상 참여하면 스탠다드 숙박권(평일권)</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <h2>모집 분야</h2>
+      <p>개발 부문 · 콘텐츠 부문 · 자동화 부문 (여러 개 골라도 돼요)</p>
+    </div>
+  </section>
+
+  <div class="demo" id="demo">미리보기 모드예요. 신청 내용은 이 브라우저에만 저장되고 시트로 가지 않아요.</div>
+
+  <form id="form" novalidate>
+    <div class="edit-banner" id="editBanner">
+      <b>신청 내용을 고치는 중이에요.</b><br>
+      저장하려면 신청할 때 쓴 <b>전화번호 전체</b>를 다시 입력해 주세요. 이름과 전화번호는 바꿀 수 없어요.
+      <br><button type="button" id="cancelEdit">수정 그만두기</button>
+    </div>
+    <h2 class="section-title">기본 정보</h2>
+
+    <div class="field" data-key="name">
+      <label for="name">이름<span class="req">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
+    </div>
+
+    <div class="field" data-key="phone">
+      <label for="phone">전화번호<span class="req">*</span></label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required>
+    </div>
+
+    <div class="field" data-key="address">
+      <label for="region">사는 지역<span class="req">*</span></label>
+      <p class="hint">세부 주소(번지·건물·호수)는 적지 마세요.</p>
+      <div class="row2">
+        <select id="region" name="region" aria-label="시/도" required>
+          <option value="">시/도</option>
+          <option>서울</option><option>부산</option><option>대구</option><option>인천</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option>
+          <option>경기</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option>
+        </select>
+        <input id="area" name="area" type="text" maxlength="40" aria-label="시/군/구와 동" placeholder="예: 미추홀구 용현동" required>
+      </div>
+    </div>
+
+    <div class="field" data-key="gender">
+      <span class="q" id="q-gender">성별<span class="req">*</span></span>
+      <div class="chips" role="radiogroup" aria-labelledby="q-gender">
+        <label class="chip"><input type="radio" name="gender" value="남"><span>남</span></label>
+        <label class="chip"><input type="radio" name="gender" value="여"><span>여</span></label>
+      </div>
+    </div>
+
+    <div class="field" data-key="age">
+      <span class="q" id="q-age">연령대<span class="req">*</span></span>
+      <div class="chips" role="radiogroup" aria-labelledby="q-age">
+        <label class="chip"><input type="radio" name="age" value="10대"><span>10대</span></label>
+        <label class="chip"><input type="radio" name="age" value="20대"><span>20대</span></label>
+        <label class="chip"><input type="radio" name="age" value="30대"><span>30대</span></label>
+        <label class="chip"><input type="radio" name="age" value="40대"><span>40대</span></label>
+        <label class="chip"><input type="radio" name="age" value="50대"><span>50대</span></label>
+        <label class="chip"><input type="radio" name="age" value="60대 이상"><span>60대 이상</span></label>
+      </div>
+    </div>
+
+    <div class="field" data-key="email">
+      <label for="email">이메일 주소<span class="req">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="80" placeholder="name@example.com" required>
+    </div>
+
+    <div class="field" data-key="moimId">
+      <label for="moimId">당근 모임 내 아이디<span class="req">*</span></label>
+      <p class="hint">모임에서 보이는 닉네임을 그대로 적어 주세요.</p>
+      <input id="moimId" name="moimId" type="text" maxlength="40" required>
+    </div>
+
+    <h2 class="section-title">운영 가능 시간</h2>
+
+    <div class="field" data-key="time">
+      <span class="q">운영 가능한 요일과 시간대<span class="req">*</span></span>
+      <p class="hint">평일과 주말을 나눠서 골라 주세요. 한쪽만 골라도 돼요.</p>
+      <div class="time-block">
+        <h3>평일</h3>
+        <div class="chips" aria-label="평일 요일">
+          <label class="chip"><input type="checkbox" name="weekdayDays" value="월"><span>월</span></label>
+          <label class="chip"><input type="checkbox" name="weekdayDays" value="화"><span>화</span></label>
+          <label class="chip"><input type="checkbox" name="weekdayDays" value="수"><span>수</span></label>
+          <label class="chip"><input type="checkbox" name="weekdayDays" value="목"><span>목</span></label>
+          <label class="chip"><input type="checkbox" name="weekdayDays" value="금"><span>금</span></label>
+        </div>
+        <span class="sub">시간대</span>
+        <div class="chips" aria-label="평일 시간대">
+          <label class="chip"><input type="checkbox" name="weekdaySlots" value="오전(9~12시)"><span>오전 9~12시</span></label>
+          <label class="chip"><input type="checkbox" name="weekdaySlots" value="오후(12~18시)"><span>오후 12~18시</span></label>
+          <label class="chip"><input type="checkbox" name="weekdaySlots" value="저녁(18~22시)"><span>저녁 18~22시</span></label>
+        </div>
+      </div>
+      <div class="time-block">
+        <h3>주말</h3>
+        <div class="chips" aria-label="주말 요일">
+          <label class="chip"><input type="checkbox" name="weekendDays" value="토"><span>토</span></label>
+          <label class="chip"><input type="checkbox" name="weekendDays" value="일"><span>일</span></label>
+        </div>
+        <span class="sub">시간대</span>
+        <div class="chips" aria-label="주말 시간대">
+          <label class="chip"><input type="checkbox" name="weekendSlots" value="오전(9~12시)"><span>오전 9~12시</span></label>
+          <label class="chip"><input type="checkbox" name="weekendSlots" value="오후(12~18시)"><span>오후 12~18시</span></label>
+          <label class="chip"><input type="checkbox" name="weekendSlots" value="저녁(18~22시)"><span>저녁 18~22시</span></label>
+        </div>
+      </div>
+      <input id="timeMemo" name="timeMemo" type="text" maxlength="300" aria-label="시간 메모" placeholder="더 적을 내용이 있으면 (예: 격주 토요일만 가능)">
+    </div>
+
+    <div class="field" data-key="lecture">
+      <span class="q" id="q-lecture">주 1회 강의 진행과 모임 운영이 가능한가요?<span class="req">*</span></span>
+      <p class="hint">요일과 시간은 조율할 수 있어요. 강의를 하지 않고 운영만 맡아도 괜찮아요.</p>
+      <div class="chips" role="radiogroup" aria-labelledby="q-lecture">
+        <label class="chip"><input type="radio" name="lecture" value="가능"><span>가능</span></label>
+        <label class="chip"><input type="radio" name="lecture" value="조율 후 가능"><span>조율 후 가능</span></label>
+        <label class="chip"><input type="radio" name="lecture" value="강의 없이 운영만 가능"><span>강의 없이 운영만 가능</span></label>
+      </div>
+    </div>
+
+    <h2 class="section-title">관심 분야와 AI 활용</h2>
+
+    <div class="field" data-key="fields">
+      <span class="q">관심 분야와 강의하고 싶은 분야<span class="req">*</span></span>
+      <p class="hint">해당하는 분야를 모두 골라 주세요. 강의 없이 운영만 할 분도 관심 있는 분야를 골라 주시면 돼요.</p>
+      <div class="field-card">
+        <label class="opt-card"><input type="checkbox" name="fields" value="개발 부문"><span><b>개발 부문</b><small>AI로 웹·앱 만들기, API 연동, 바이브 코딩</small></span></label>
+        <label class="opt-card"><input type="checkbox" name="fields" value="콘텐츠 부문"><span><b>콘텐츠 부문</b><small>AI로 글·이미지·영상 만들기, SNS 운영</small></span></label>
+        <label class="opt-card"><input type="checkbox" name="fields" value="자동화 부문"><span><b>자동화 부문</b><small>업무 자동화, 노코드 도구, AI 에이전트</small></span></label>
+      </div>
+      <textarea id="topics" name="topics" maxlength="1000" rows="3" aria-label="희망 강의 주제" placeholder="강의하고 싶은 주제가 있다면 적어 주세요 (선택)"></textarea>
+    </div>
+
+    <div class="field" data-key="ai">
+      <label for="ai">AI 활용 가능 범위를 자유롭게 적어 주세요<span class="req">*</span></label>
+      <p class="hint">써 본 도구, 만들어 본 것, 업무에 쓰는 방식 등 편하게 적어 주세요.</p>
+      <textarea id="ai" name="ai" maxlength="3000" rows="5"></textarea>
+    </div>
+
+    <div class="field" data-key="insight">
+      <label for="insight">모임 운영에 대한 인사이트가 있다면 편하게 말씀해 주세요<span class="opt">선택</span></label>
+      <textarea id="insight" name="insight" maxlength="3000" rows="4"></textarea>
+    </div>
+
+    <div class="field consent" data-key="consent">
+      <details>
+        <summary>개인정보 수집·이용 안내 보기</summary>
+        <table>
+          <tr><th>수집 항목</th><td>이름, 전화번호, 사는 지역(시/도·시/군/구), 성별, 연령대, 이메일, 당근 모임 아이디, 운영 가능 시간, 관심 분야와 작성한 답변</td></tr>
+          <tr><th>이용 목적</th><td>운영진 선발, 선발 결과 안내와 연락, 강의 일정 조율</td></tr>
+          <tr><th>보유 기간</th><td>선발이 끝난 뒤 3개월 안에 파기합니다. 운영진으로 선발되면 활동이 끝날 때까지 보관합니다.</td></tr>
+          <tr><th>동의 거부</th><td>동의하지 않을 수 있지만, 동의하지 않으면 신청할 수 없어요.</td></tr>
+        </table>
+      </details>
+      <label class="check"><input type="checkbox" id="agreePrivacy" name="agreePrivacy"><span>개인정보 수집·이용에 동의합니다<span class="req">*</span></span></label>
+    </div>
+
+    <p class="error" id="error" role="alert" aria-live="polite"></p>
+    <button class="btn" type="submit" id="submit">신청하기</button>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h2 id="doneTitle">신청해 주셔서 고마워요</h2>
+    <p id="doneText">보내 주신 내용을 살펴보고 적어 주신 연락처로 따로 연락드릴게요.<br>신청 내용은 아래에서 이름과 전화번호 뒤 4자리로 확인하고 고칠 수 있어요.</p>
+  </div>
+
+  <section class="lookup" id="lookup" aria-labelledby="lookupTitle">
+    <h2 id="lookupTitle">신청 내용 확인·수정</h2>
+    <p class="hint" style="margin:0">신청은 한 번만 할 수 있어요. 신청할 때 쓴 이름과 전화번호 뒤 4자리를 넣으면 내용을 보고 고칠 수 있어요.</p>
+    <div class="row2">
+      <input id="lkName" type="text" maxlength="30" autocomplete="name" aria-label="이름" placeholder="이름">
+      <input id="lkTail" type="tel" inputmode="numeric" maxlength="4" aria-label="전화번호 뒤 4자리" placeholder="뒤 4자리">
+    </div>
+    <button class="btn line" type="button" id="lkBtn">신청 내용 확인</button>
+    <p class="error" id="lkError" role="alert" aria-live="polite" style="margin:0"></p>
+    <div class="result" id="lkResult"></div>
+  </section>
+
+  <footer id="footer">AI 모임 운영진 모집</footer>
+</div>
+
+<script>
+/* ===== 여기만 고치면 된다 ===== */
+var CONFIG = {
+  // Apps Script 웹앱 /exec 주소. 비워 두면 미리보기 모드(이 브라우저에만 저장).
+  API_URL: "https://script.google.com/macros/s/AKfycbySGyX6mhqlDEf2WEmWYdxWBNA6du8SrPLk4_Lg1HWmMlNq0NtOKysOYiGlK35-fHpGZQ/exec"
+};
+/* ============================ */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("form");
+  var DEMO = !CONFIG.API_URL;
+  var mode = "create"; // create | update
+  if (DEMO) $("demo").style.display = "block";
+
+  function fmtPhone(v) {
+    var d = v.replace(/\D/g, "").slice(0, 11);
+    return d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+  }
+  $("phone").addEventListener("input", function (e) { e.target.value = fmtPhone(e.target.value); });
+  $("lkTail").addEventListener("input", function (e) { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+
+  function checked(name) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
+  function one(name) { return checked(name)[0] || ""; }
+  function setChecks(name, values) {
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="' + name + '"]'), function (i) { i.checked = values.indexOf(i.value) >= 0; });
+  }
+
+  function collect() {
+    return {
+      name: $("name").value.trim(),
+      phone: $("phone").value.replace(/\D/g, ""),
+      region: $("region").value,
+      area: $("area").value.trim(),
+      gender: one("gender"),
+      age: one("age"),
+      email: $("email").value.trim(),
+      moimId: $("moimId").value.trim(),
+      weekdayDays: checked("weekdayDays"),
+      weekdaySlots: checked("weekdaySlots"),
+      weekendDays: checked("weekendDays"),
+      weekendSlots: checked("weekendSlots"),
+      timeMemo: $("timeMemo").value.trim(),
+      lecture: one("lecture"),
+      fields: checked("fields"),
+      topics: $("topics").value.trim(),
+      ai: $("ai").value.trim(),
+      insight: $("insight").value.trim(),
+      agreePrivacy: $("agreePrivacy").checked
+    };
+  }
+
+  function validate(d) {
+    if (!/^([가-힣]{2,10}|[가-힣]+ [가-힣]+|[A-Za-z]+( [A-Za-z]+){0,3})$/.test(d.name)) return ["name", "이름을 한글(예: 홍길동) 또는 영문으로 입력해 주세요."];
+    if (!/^01[016789]\d{7,8}$/.test(d.phone)) return ["phone", mode === "update" ? "신청할 때 쓴 전화번호 전체를 입력해 주세요." : "휴대폰 번호를 확인해 주세요."];
+    if (!d.region || !d.area) return ["address", "사는 지역(시/도와 시/군/구)을 입력해 주세요."];
+    if (!d.gender) return ["gender", "성별을 골라 주세요."];
+    if (!d.age) return ["age", "연령대를 골라 주세요."];
+    if (!(mode === "update" && !d.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "이메일 주소를 확인해 주세요."];
+    if (!d.moimId) return ["moimId", "당근 모임 아이디(닉네임)를 입력해 주세요."];
+    var wk = d.weekdayDays.length && d.weekdaySlots.length, we = d.weekendDays.length && d.weekendSlots.length;
+    if ((d.weekdayDays.length && !d.weekdaySlots.length) || (d.weekendDays.length && !d.weekendSlots.length)) return ["time", "고른 요일의 시간대도 골라 주세요."];
+    if (!wk && !we) return ["time", "평일이나 주말 중 가능한 요일과 시간대를 하나 이상 골라 주세요."];
+    if (!d.lecture) return ["lecture", "주 1회 강의·운영 가능 여부를 골라 주세요."];
+    if (!d.fields.length) return ["fields", "관심 분야를 하나 이상 골라 주세요."];
+    if (d.ai.length < 5) return ["ai", "AI 활용 가능 범위를 적어 주세요."];
+    if (!d.agreePrivacy) return ["consent", "개인정보 수집·이용에 동의해 주세요."];
+    return null;
+  }
+
+  function showError(key, msg) {
+    Array.prototype.forEach.call(form.querySelectorAll(".field.invalid"), function (f) { f.classList.remove("invalid"); });
+    $("error").textContent = msg || "";
+    if (!key) return;
+    var f = form.querySelector('.field[data-key="' + key + '"]');
+    if (f) {
+      f.classList.add("invalid");
+      f.scrollIntoView({ block: "center", behavior: "smooth" });
+      var focusable = f.querySelector("input:not([type=checkbox]):not([type=radio]):not([readonly]), select, textarea");
+      if (focusable) setTimeout(function () { focusable.focus({ preventScroll: true }); }, 350);
+    }
+  }
+
+  /* ---------- 서버(또는 미리보기 저장소) ---------- */
+  function demoAll() { return JSON.parse(localStorage.getItem("moimStaffDemo") || "[]"); }
+  function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+  function demo(d) {
+    var all = demoAll();
+    if (d.action === "lookup") {
+      var hit = all.filter(function (x) { return norm(x.name) === norm(d.name) && x.phone.slice(-4) === d.tail; }).map(function (x) {
+        var at = x.email.indexOf("@");
+        return Object.assign({}, x, { phone: undefined, phoneTail: d.tail, email: x.email.slice(0, 2) + "***" + x.email.slice(at), time: x.t.slice(0, 16).replace("T", " "), status: "미검토" });
+      });
+      return hit.length ? { ok: true, entries: hit } : { ok: false, code: "notfound", message: "일치하는 신청이 없어요. 이름과 전화번호 뒤 4자리를 다시 확인해 주세요." };
+    }
+    if (d.action === "update") {
+      var i = all.findIndex(function (x) { return x.phone === d.phone && norm(x.name) === norm(d.name); });
+      if (i < 0) return { ok: false, code: "verify", message: "이름과 전화번호가 신청한 정보와 달라요." };
+      all[i] = Object.assign({}, all[i], d, { email: d.email || all[i].email, edited: new Date().toISOString() });
+      localStorage.setItem("moimStaffDemo", JSON.stringify(all));
+      return { ok: true, updated: true };
+    }
+    if (all.some(function (x) { return x.phone === d.phone || x.email.toLowerCase() === d.email.toLowerCase() || norm(x.moimId) === norm(d.moimId); })) {
+      return { ok: false, code: "duplicate", message: "이미 신청하셨어요. 신청은 한 번만 할 수 있어요. 아래 '신청 내용 확인·수정'에서 이름과 전화번호 뒤 4자리로 내용을 보고 고칠 수 있어요." };
+    }
+    all.push(Object.assign({ t: new Date().toISOString() }, d));
+    localStorage.setItem("moimStaffDemo", JSON.stringify(all));
+    return { ok: true, count: all.length };
+  }
+  function api(d) {
+    if (DEMO) return Promise.resolve(demo(d));
+    return fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); });
+  }
+
+  /* ---------- 신청·수정 제출 ---------- */
+  var ERR_KEY = { name: "name", phone: "phone", verify: "phone", duplicate: null, address: "address", gender: "gender", age: "age", email: "email", moimId: "moimId", time: "time", lecture: "lecture", fields: "fields", ai: "ai", consent: "consent" };
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = collect();
+    var bad = validate(d);
+    if (bad) return showError(bad[0], bad[1]);
+    showError(null, "");
+    if (mode === "update") d.action = "update";
+    var btn = $("submit");
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = "보내는 중…";
+    api(d).then(function (res) {
+      if (res && res.ok) {
+        form.style.display = "none"; $("demo").style.display = "none";
+        if (mode === "update") {
+          $("doneTitle").textContent = "신청 내용을 고쳤어요";
+          $("doneText").innerHTML = "바뀐 내용으로 살펴볼게요. 아래에서 다시 확인할 수 있어요.";
+        }
+        $("done").style.display = "block";
+        $("done").scrollIntoView({ block: "center", behavior: "smooth" });
+        $("lkResult").innerHTML = "";
+      } else {
+        showError(ERR_KEY[res && res.code] || null, (res && res.message) || "저장하지 못했어요. 잠시 후 다시 눌러 주세요.");
+      }
+    }).catch(function () {
+      showError(null, "연결이 불안정해요. 잠시 후 다시 눌러 주세요.");
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  /* ---------- 신청 내용 확인 ---------- */
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function join(a) { return (a || []).join(", "); }
+  var found = [];
+
+  $("lkBtn").addEventListener("click", function () {
+    var name = $("lkName").value.trim(), tail = $("lkTail").value.replace(/\D/g, "");
+    $("lkError").textContent = ""; $("lkResult").innerHTML = "";
+    if (!name || tail.length !== 4) { $("lkError").textContent = "이름과 전화번호 뒤 4자리를 입력해 주세요."; return; }
+    var btn = $("lkBtn");
+    btn.disabled = true; btn.textContent = "찾는 중…";
+    api({ action: "lookup", name: name, tail: tail }).then(function (res) {
+      if (!res || !res.ok) { $("lkError").textContent = (res && res.message) || "확인하지 못했어요."; return; }
+      found = res.entries;
+      $("lkResult").innerHTML = found.map(function (x, i) {
+        var times = [x.weekdayDays.length ? "평일 " + join(x.weekdayDays) + " · " + join(x.weekdaySlots) : "", x.weekendDays.length ? "주말 " + join(x.weekendDays) + " · " + join(x.weekendSlots) : ""].filter(Boolean).join("\n");
+        return '<div class="entry"><div><span class="badge">' + esc(x.status) + '</span></div><dl>' +
+          '<dt>접수</dt><dd>' + esc(x.time) + (x.edited ? ' (수정 ' + esc(x.edited) + ')' : '') + '</dd>' +
+          '<dt>이름</dt><dd>' + esc(x.name) + '</dd>' +
+          '<dt>전화번호</dt><dd>***-****-' + esc(x.phoneTail) + '</dd>' +
+          '<dt>지역</dt><dd>' + esc(x.region + " " + x.area) + '</dd>' +
+          '<dt>성별·연령대</dt><dd>' + esc(x.gender + " · " + x.age) + '</dd>' +
+          '<dt>이메일</dt><dd>' + esc(x.email) + '</dd>' +
+          '<dt>당근 아이디</dt><dd>' + esc(x.moimId) + '</dd>' +
+          '<dt>가능 시간</dt><dd>' + esc(times) + (x.timeMemo ? "\n" + esc(x.timeMemo) : "") + '</dd>' +
+          '<dt>주 1회 강의</dt><dd>' + esc(x.lecture) + '</dd>' +
+          '<dt>관심 분야</dt><dd>' + esc(join(x.fields)) + (x.topics ? "\n" + esc(x.topics) : "") + '</dd>' +
+          '<dt>AI 활용</dt><dd>' + esc(x.ai) + '</dd>' +
+          (x.insight ? '<dt>인사이트</dt><dd>' + esc(x.insight) + '</dd>' : '') +
+          '</dl><button class="btn line" type="button" data-edit="' + i + '">이 내용 수정하기</button></div>';
+      }).join("");
+    }).catch(function () {
+      $("lkError").textContent = "연결이 불안정해요. 잠시 후 다시 눌러 주세요.";
+    }).then(function () { btn.disabled = false; btn.textContent = "신청 내용 확인"; });
+  });
+
+  /* ---------- 수정 모드 ---------- */
+  $("lkResult").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-edit]");
+    if (!b) return;
+    var x = found[+b.getAttribute("data-edit")];
+    mode = "update";
+    $("name").value = x.name; $("name").readOnly = true;
+    $("phone").value = ""; $("phone").placeholder = "신청할 때 쓴 번호 전체 (뒤 4자리 " + x.phoneTail + ")";
+    $("region").value = x.region; $("area").value = x.area;
+    setChecks("gender", [x.gender]); setChecks("age", [x.age]);
+    $("email").value = ""; $("email").placeholder = "바꾸지 않으려면 비워 두세요 (지금: " + x.email + ")";
+    $("moimId").value = x.moimId;
+    setChecks("weekdayDays", x.weekdayDays); setChecks("weekdaySlots", x.weekdaySlots);
+    setChecks("weekendDays", x.weekendDays); setChecks("weekendSlots", x.weekendSlots);
+    $("timeMemo").value = x.timeMemo || "";
+    setChecks("lecture", [x.lecture]); setChecks("fields", x.fields);
+    $("topics").value = x.topics || ""; $("ai").value = x.ai || ""; $("insight").value = x.insight || "";
+    $("agreePrivacy").checked = true;
+    $("editBanner").style.display = "block";
+    $("submit").textContent = "수정한 내용 저장";
+    form.style.display = "grid"; $("done").style.display = "none";
+    showError(null, "");
+    $("editBanner").scrollIntoView({ block: "start", behavior: "smooth" });
+    setTimeout(function () { $("phone").focus({ preventScroll: true }); }, 400);
+  });
+
+  $("cancelEdit").addEventListener("click", function () {
+    mode = "create";
+    form.reset();
+    $("name").readOnly = false;
+    $("phone").placeholder = "010-0000-0000"; $("email").placeholder = "name@example.com";
+    $("editBanner").style.display = "none";
+    $("submit").textContent = "신청하기";
+    showError(null, "");
+    form.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
