@@ -368,9 +368,38 @@ var CONFIG = {
     };
   }
 
+  /* 1111·1234·4321·1212 같은 번호, 가운데·끝이 같은 번호 (서버 validPhone_과 같은 규칙) */
+  function badPhone(p) {
+    var mid = p.slice(3, p.length - 4), last = p.slice(-4);
+    function bad(s) {
+      if (/^(\d)\1+$/.test(s) || /^(\d\d)\1+$/.test(s)) return true;
+      var up = true, down = true;
+      for (var i = 1; i < s.length; i++) { var k = +s[i] - +s[i - 1]; if (k !== 1) up = false; if (k !== -1) down = false; }
+      return up || down;
+    }
+    return bad(mid) || bad(last) || mid.slice(-4) === last || (p.slice(0, 3) === "010" && /^[01]/.test(mid));
+  }
+
+  /* 이상한 번호를 두 번 넣으면 이 브라우저에서 24시간 신청 제한 */
+  var BLOCK_KEY = "moimStaffBlock", BLOCK_MSG = "비정상적인 번호 입력이 반복되어 이 기기에서의 신청이 24시간 동안 제한되었습니다.";
+  function blockState() { try { return JSON.parse(localStorage.getItem(BLOCK_KEY) || "{}"); } catch (e) { return {}; } }
+  function isBlocked() { return (blockState().until || 0) > Date.now(); }
+  function strike() {
+    var b = blockState(); b.n = (b.n || 0) + 1;
+    if (b.n >= 2) { b.until = Date.now() + 24 * 3600 * 1000; b.n = 0; }
+    localStorage.setItem(BLOCK_KEY, JSON.stringify(b));
+  }
+  function applyBlock() {
+    if (!isBlocked()) return false;
+    $("submit").disabled = true;
+    showError(null, BLOCK_MSG);
+    return true;
+  }
+
   function validate(d) {
     if (!/^([가-힣]{2,10}|[가-힣]+ [가-힣]+|[A-Za-z]+( [A-Za-z]+){0,3})$/.test(d.name)) return ["name", "이름을 한글(예: 홍길동) 또는 영문으로 입력해 주십시오."];
     if (!/^01[016789]\d{7,8}$/.test(d.phone)) return ["phone", mode === "update" ? "신청 시 입력한 전화번호 전체를 입력해 주십시오." : "휴대폰 번호를 확인해 주십시오."];
+    if (badPhone(d.phone)) return ["phone", "사용할 수 없는 번호입니다. 실제 사용하는 휴대폰 번호를 입력해 주십시오.", true];
     if (!d.region || !d.area) return ["address", "거주 지역(시/도와 시/군/구)을 입력해 주십시오."];
     if (!d.gender) return ["gender", "성별을 선택해 주십시오."];
     if (!d.age) return ["age", "연령대를 선택해 주십시오."];
@@ -434,10 +463,14 @@ var CONFIG = {
   /* ---------- 신청·수정 제출 ---------- */
   var ERR_KEY = { name: "name", phone: "phone", verify: "phone", duplicate: null, address: "address", gender: "gender", age: "age", email: "email", moimId: "moimId", time: "time", lecture: "lecture", fields: "fields", ai: "ai", consent: "consent" };
 
+  applyBlock();
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = collect();
+    if (applyBlock()) return;
     var bad = validate(d);
+    if (bad && bad[2]) { strike(); if (applyBlock()) return; }
     if (bad) return showError(bad[0], bad[1]);
     showError(null, "");
     if (mode === "update") d.action = "update";
