@@ -116,8 +116,8 @@ input[readonly] { background: var(--bg); color: var(--muted); }
   <header>
     <p class="eyebrow" id="eyebrow">AI 모임 · 운영진 모집</p>
     <h1>함께 배우고 가르칠<br>운영진을 찾습니다</h1>
-    <p class="lead">모임이 커지면서 주 1~2회 무료 강의와 주 2회 유료 강의를 준비하고 있어요. 개발, 콘텐츠, 자동화 중 잘하는 분야로 강의하고 모임을 같이 꾸려갈 분을 기다립니다.</p>
-    <a class="jump" href="#lookup">이미 신청하셨나요? 신청 내용 확인·수정</a>
+    <p class="lead">모임이 성장함에 따라 주 1~2회 무료 강의와 주 2회 유료 강의를 기획하고 있습니다. 개발, 콘텐츠, 자동화 가운데 자신 있는 분야로 강의를 진행하고 모임을 함께 운영할 분을 모집합니다.</p>
+    <a class="jump" href="#lookup">이미 신청하셨습니까? 신청 내용 확인·수정</a>
   </header>
 
   <section class="cards" aria-label="모집 안내">
@@ -125,9 +125,9 @@ input[readonly] { background: var(--bg); color: var(--muted); }
       <h2>하는 일</h2>
       <ul>
         <li>주 1회 강의 진행과 모임 운영</li>
-        <li>강의 없이 모임 운영만 맡아도 괜찮아요</li>
-        <li>요일과 시간은 조율할 수 있어요</li>
-        <li>평일·주말 중 편한 때를 골라 주세요</li>
+        <li>강의 없이 모임 운영만 맡는 것도 가능합니다</li>
+        <li>요일과 시간은 조율할 수 있습니다</li>
+        <li>평일·주말 가운데 가능한 때를 선택해 주십시오</li>
       </ul>
     </div>
     <div class="card">
@@ -135,22 +135,22 @@ input[readonly] { background: var(--bg); color: var(--muted); }
       <ul>
         <li>워크플레이스 무료 이용</li>
         <li>유료 강의와 모임 무료 참여</li>
-        <li>3개월 동안 운영에 80% 이상 참여하면 스탠다드 숙박권(평일권)</li>
+        <li>3개월간 운영 참여율 80% 이상 시 스탠다드 숙박권(평일권) 제공</li>
       </ul>
     </div>
     <div class="card wide">
       <h2>모집 분야</h2>
-      <p>개발 부문 · 콘텐츠 부문 · 자동화 부문 (여러 개 골라도 돼요)</p>
+      <p>개발 부문 · 콘텐츠 부문 · 자동화 부문 (중복 선택 가능)</p>
     </div>
   </section>
 
-  <div class="demo" id="demo">미리보기 모드예요. 신청 내용은 이 브라우저에만 저장되고 시트로 가지 않아요.</div>
+  <div class="demo" id="demo">미리보기 모드입니다. 신청 내용은 이 브라우저에만 저장되며 시트로 전송되지 않습니다.</div>
 
   <form id="form" novalidate>
     <div class="edit-banner" id="editBanner">
-      <b>신청 내용을 고치는 중이에요.</b><br>
-      저장하려면 신청할 때 쓴 <b>전화번호 전체</b>를 다시 입력해 주세요. 이름과 전화번호는 바꿀 수 없어요.
-      <br><button type="button" id="cancelEdit">수정 그만두기</button>
+      <b>신청 내용을 수정하고 있습니다.</b><br>
+      저장하려면 신청 시 입력한 <b>전화번호 전체</b>를 다시 입력해 주십시오. 이름과 전화번호는 변경할 수 없습니다.
+      <br><button type="button" id="cancelEdit">수정 취소</button>
     </div>
     <h2 class="section-title">기본 정보</h2>
 
@@ -166,7 +166,7 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 
     <div class="field" data-key="address">
       <label for="region">사는 지역<span class="req">*</span></label>
-      <p class="hint">세부 주소(번지·건물·호수)는 적지 마세요.</p>
+      <p class="hint">세부 주소(번지·건물·호수)는 기재하지 않습니다.</p>
       <div class="row2">
         <select id="region" name="region" aria-label="시/도" required>
           <option value="">시/도</option>
@@ -204,7 +204,7 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 
     <div class="field" data-key="moimId">
       <label for="moimId">당근 모임 내 아이디<span class="req">*</span></label>
-      <p class="hint">모임에서 보이는 닉네임을 그대로 적어 주세요.</p>
+      <p class="hint">모임에 표시되는 닉네임을 그대로 기재해 주십시오.</p>
       <input id="moimId" name="moimId" type="text" maxlength="40" required>
     </div>
 
@@ -212,7 +212,7 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 
     <div class="field" data-key="time">
       <span class="q">운영 가능한 요일과 시간대<span class="req">*</span></span>
-      <p class="hint">평일과 주말을 나눠서 골라 주세요. 한쪽만 골라도 돼요.</p>
+      <p class="hint">평일과 주말을 구분하여 선택해 주십시오. 한쪽만 선택해도 됩니다.</p>
       <div class="time-block">
         <h3>평일</h3>
         <div class="chips" aria-label="평일 요일">
@@ -242,12 +242,12 @@ input[readonly] { background: var(--bg); color: var(--muted); }
           <label class="chip"><input type="checkbox" name="weekendSlots" value="저녁(18~22시)"><span>저녁 18~22시</span></label>
         </div>
       </div>
-      <input id="timeMemo" name="timeMemo" type="text" maxlength="300" aria-label="시간 메모" placeholder="더 적을 내용이 있으면 (예: 격주 토요일만 가능)">
+      <input id="timeMemo" name="timeMemo" type="text" maxlength="300" aria-label="시간 메모" placeholder="추가 사항이 있으면 기재해 주십시오 (예: 격주 토요일만 가능)">
     </div>
 
     <div class="field" data-key="lecture">
-      <span class="q" id="q-lecture">주 1회 강의 진행과 모임 운영이 가능한가요?<span class="req">*</span></span>
-      <p class="hint">요일과 시간은 조율할 수 있어요. 강의를 하지 않고 운영만 맡아도 괜찮아요.</p>
+      <span class="q" id="q-lecture">주 1회 강의 진행과 모임 운영이 가능하십니까?<span class="req">*</span></span>
+      <p class="hint">요일과 시간은 조율할 수 있습니다. 강의 없이 운영만 맡는 것도 가능합니다.</p>
       <div class="chips" role="radiogroup" aria-labelledby="q-lecture">
         <label class="chip"><input type="radio" name="lecture" value="가능"><span>가능</span></label>
         <label class="chip"><input type="radio" name="lecture" value="조율 후 가능"><span>조율 후 가능</span></label>
@@ -259,23 +259,23 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 
     <div class="field" data-key="fields">
       <span class="q">관심 분야와 강의하고 싶은 분야<span class="req">*</span></span>
-      <p class="hint">해당하는 분야를 모두 골라 주세요. 강의 없이 운영만 할 분도 관심 있는 분야를 골라 주시면 돼요.</p>
+      <p class="hint">해당하는 분야를 모두 선택해 주십시오. 운영만 맡을 분도 관심 분야를 선택해 주십시오.</p>
       <div class="field-card">
         <label class="opt-card"><input type="checkbox" name="fields" value="개발 부문"><span><b>개발 부문</b><small>AI로 웹·앱 만들기, API 연동, 바이브 코딩</small></span></label>
         <label class="opt-card"><input type="checkbox" name="fields" value="콘텐츠 부문"><span><b>콘텐츠 부문</b><small>AI로 글·이미지·영상 만들기, SNS 운영</small></span></label>
         <label class="opt-card"><input type="checkbox" name="fields" value="자동화 부문"><span><b>자동화 부문</b><small>업무 자동화, 노코드 도구, AI 에이전트</small></span></label>
       </div>
-      <textarea id="topics" name="topics" maxlength="1000" rows="3" aria-label="희망 강의 주제" placeholder="강의하고 싶은 주제가 있다면 적어 주세요 (선택)"></textarea>
+      <textarea id="topics" name="topics" maxlength="1000" rows="3" aria-label="희망 강의 주제" placeholder="희망하는 강의 주제가 있다면 기재해 주십시오 (선택)"></textarea>
     </div>
 
     <div class="field" data-key="ai">
-      <label for="ai">AI 활용 가능 범위를 자유롭게 적어 주세요<span class="req">*</span></label>
-      <p class="hint">써 본 도구, 만들어 본 것, 업무에 쓰는 방식 등 편하게 적어 주세요.</p>
+      <label for="ai">AI 활용 가능 범위를 자유롭게 서술해 주십시오<span class="req">*</span></label>
+      <p class="hint">사용해 본 도구, 만들어 본 결과물, 업무 활용 방식 등을 자유롭게 기재해 주십시오.</p>
       <textarea id="ai" name="ai" maxlength="3000" rows="5"></textarea>
     </div>
 
     <div class="field" data-key="insight">
-      <label for="insight">모임 운영에 대한 인사이트가 있다면 편하게 말씀해 주세요<span class="opt">선택</span></label>
+      <label for="insight">모임 운영에 대한 인사이트가 있다면 자유롭게 기재해 주십시오<span class="opt">선택</span></label>
       <textarea id="insight" name="insight" maxlength="3000" rows="4"></textarea>
     </div>
 
@@ -286,7 +286,7 @@ input[readonly] { background: var(--bg); color: var(--muted); }
           <tr><th>수집 항목</th><td>이름, 전화번호, 사는 지역(시/도·시/군/구), 성별, 연령대, 이메일, 당근 모임 아이디, 운영 가능 시간, 관심 분야와 작성한 답변</td></tr>
           <tr><th>이용 목적</th><td>운영진 선발, 선발 결과 안내와 연락, 강의 일정 조율</td></tr>
           <tr><th>보유 기간</th><td>선발이 끝난 뒤 3개월 안에 파기합니다. 운영진으로 선발되면 활동이 끝날 때까지 보관합니다.</td></tr>
-          <tr><th>동의 거부</th><td>동의하지 않을 수 있지만, 동의하지 않으면 신청할 수 없어요.</td></tr>
+          <tr><th>동의 거부</th><td>동의를 거부할 수 있으나, 동의하지 않으면 신청할 수 없습니다.</td></tr>
         </table>
       </details>
       <label class="check"><input type="checkbox" id="agreePrivacy" name="agreePrivacy"><span>개인정보 수집·이용에 동의합니다<span class="req">*</span></span></label>
@@ -297,13 +297,13 @@ input[readonly] { background: var(--bg); color: var(--muted); }
   </form>
 
   <div class="done" id="done" role="status">
-    <h2 id="doneTitle">신청해 주셔서 고마워요</h2>
-    <p id="doneText">보내 주신 내용을 살펴보고 적어 주신 연락처로 따로 연락드릴게요.<br>신청 내용은 아래에서 이름과 전화번호 뒤 4자리로 확인하고 고칠 수 있어요.</p>
+    <h2 id="doneTitle">신청해 주셔서 감사합니다</h2>
+    <p id="doneText">보내 주신 내용을 검토한 뒤 기재하신 연락처로 안내드리겠습니다.<br>신청 내용은 아래에서 이름과 전화번호 뒤 4자리로 확인하고 수정할 수 있습니다.</p>
   </div>
 
   <section class="lookup" id="lookup" aria-labelledby="lookupTitle">
     <h2 id="lookupTitle">신청 내용 확인·수정</h2>
-    <p class="hint" style="margin:0">신청은 한 번만 할 수 있어요. 신청할 때 쓴 이름과 전화번호 뒤 4자리를 넣으면 내용을 보고 고칠 수 있어요.</p>
+    <p class="hint" style="margin:0">신청은 1인 1회만 가능합니다. 신청 시 입력한 이름과 전화번호 뒤 4자리를 입력하면 내용을 확인하고 수정할 수 있습니다.</p>
     <div class="row2">
       <input id="lkName" type="text" maxlength="30" autocomplete="name" aria-label="이름" placeholder="이름">
       <input id="lkTail" type="tel" inputmode="numeric" maxlength="4" aria-label="전화번호 뒤 4자리" placeholder="뒤 4자리">
@@ -369,20 +369,20 @@ var CONFIG = {
   }
 
   function validate(d) {
-    if (!/^([가-힣]{2,10}|[가-힣]+ [가-힣]+|[A-Za-z]+( [A-Za-z]+){0,3})$/.test(d.name)) return ["name", "이름을 한글(예: 홍길동) 또는 영문으로 입력해 주세요."];
-    if (!/^01[016789]\d{7,8}$/.test(d.phone)) return ["phone", mode === "update" ? "신청할 때 쓴 전화번호 전체를 입력해 주세요." : "휴대폰 번호를 확인해 주세요."];
-    if (!d.region || !d.area) return ["address", "사는 지역(시/도와 시/군/구)을 입력해 주세요."];
-    if (!d.gender) return ["gender", "성별을 골라 주세요."];
-    if (!d.age) return ["age", "연령대를 골라 주세요."];
-    if (!(mode === "update" && !d.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "이메일 주소를 확인해 주세요."];
-    if (!d.moimId) return ["moimId", "당근 모임 아이디(닉네임)를 입력해 주세요."];
+    if (!/^([가-힣]{2,10}|[가-힣]+ [가-힣]+|[A-Za-z]+( [A-Za-z]+){0,3})$/.test(d.name)) return ["name", "이름을 한글(예: 홍길동) 또는 영문으로 입력해 주십시오."];
+    if (!/^01[016789]\d{7,8}$/.test(d.phone)) return ["phone", mode === "update" ? "신청 시 입력한 전화번호 전체를 입력해 주십시오." : "휴대폰 번호를 확인해 주십시오."];
+    if (!d.region || !d.area) return ["address", "거주 지역(시/도와 시/군/구)을 입력해 주십시오."];
+    if (!d.gender) return ["gender", "성별을 선택해 주십시오."];
+    if (!d.age) return ["age", "연령대를 선택해 주십시오."];
+    if (!(mode === "update" && !d.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["email", "이메일 주소를 확인해 주십시오."];
+    if (!d.moimId) return ["moimId", "당근 모임 아이디(닉네임)를 입력해 주십시오."];
     var wk = d.weekdayDays.length && d.weekdaySlots.length, we = d.weekendDays.length && d.weekendSlots.length;
-    if ((d.weekdayDays.length && !d.weekdaySlots.length) || (d.weekendDays.length && !d.weekendSlots.length)) return ["time", "고른 요일의 시간대도 골라 주세요."];
-    if (!wk && !we) return ["time", "평일이나 주말 중 가능한 요일과 시간대를 하나 이상 골라 주세요."];
-    if (!d.lecture) return ["lecture", "주 1회 강의·운영 가능 여부를 골라 주세요."];
-    if (!d.fields.length) return ["fields", "관심 분야를 하나 이상 골라 주세요."];
-    if (d.ai.length < 5) return ["ai", "AI 활용 가능 범위를 적어 주세요."];
-    if (!d.agreePrivacy) return ["consent", "개인정보 수집·이용에 동의해 주세요."];
+    if ((d.weekdayDays.length && !d.weekdaySlots.length) || (d.weekendDays.length && !d.weekendSlots.length)) return ["time", "선택한 요일의 시간대도 선택해 주십시오."];
+    if (!wk && !we) return ["time", "평일 또는 주말 가운데 가능한 요일과 시간대를 하나 이상 선택해 주십시오."];
+    if (!d.lecture) return ["lecture", "주 1회 강의·운영 가능 여부를 선택해 주십시오."];
+    if (!d.fields.length) return ["fields", "관심 분야를 하나 이상 선택해 주십시오."];
+    if (d.ai.length < 5) return ["ai", "AI 활용 가능 범위를 기재해 주십시오."];
+    if (!d.agreePrivacy) return ["consent", "개인정보 수집·이용에 동의해 주십시오."];
     return null;
   }
 
@@ -409,17 +409,17 @@ var CONFIG = {
         var at = x.email.indexOf("@");
         return Object.assign({}, x, { phone: undefined, phoneTail: d.tail, email: x.email.slice(0, 2) + "***" + x.email.slice(at), time: x.t.slice(0, 16).replace("T", " "), status: "미검토" });
       });
-      return hit.length ? { ok: true, entries: hit } : { ok: false, code: "notfound", message: "일치하는 신청이 없어요. 이름과 전화번호 뒤 4자리를 다시 확인해 주세요." };
+      return hit.length ? { ok: true, entries: hit } : { ok: false, code: "notfound", message: "일치하는 신청 내역이 없습니다. 이름과 전화번호 뒤 4자리를 다시 확인해 주십시오." };
     }
     if (d.action === "update") {
       var i = all.findIndex(function (x) { return x.phone === d.phone && norm(x.name) === norm(d.name); });
-      if (i < 0) return { ok: false, code: "verify", message: "이름과 전화번호가 신청한 정보와 달라요." };
+      if (i < 0) return { ok: false, code: "verify", message: "이름과 전화번호가 신청 정보와 일치하지 않습니다." };
       all[i] = Object.assign({}, all[i], d, { email: d.email || all[i].email, edited: new Date().toISOString() });
       localStorage.setItem("moimStaffDemo", JSON.stringify(all));
       return { ok: true, updated: true };
     }
     if (all.some(function (x) { return x.phone === d.phone || x.email.toLowerCase() === d.email.toLowerCase() || norm(x.moimId) === norm(d.moimId); })) {
-      return { ok: false, code: "duplicate", message: "이미 신청하셨어요. 신청은 한 번만 할 수 있어요. 아래 '신청 내용 확인·수정'에서 이름과 전화번호 뒤 4자리로 내용을 보고 고칠 수 있어요." };
+      return { ok: false, code: "duplicate", message: "이미 신청하셨습니다. 신청은 1인 1회만 가능합니다. 아래 '신청 내용 확인·수정'에서 이름과 전화번호 뒤 4자리로 내용을 확인하고 수정할 수 있습니다." };
     }
     all.push(Object.assign({ t: new Date().toISOString() }, d));
     localStorage.setItem("moimStaffDemo", JSON.stringify(all));
@@ -448,17 +448,17 @@ var CONFIG = {
       if (res && res.ok) {
         form.style.display = "none"; $("demo").style.display = "none";
         if (mode === "update") {
-          $("doneTitle").textContent = "신청 내용을 고쳤어요";
-          $("doneText").innerHTML = "바뀐 내용으로 살펴볼게요. 아래에서 다시 확인할 수 있어요.";
+          $("doneTitle").textContent = "신청 내용이 수정되었습니다";
+          $("doneText").innerHTML = "수정된 내용으로 검토하겠습니다. 아래에서 다시 확인할 수 있습니다.";
         }
         $("done").style.display = "block";
         $("done").scrollIntoView({ block: "center", behavior: "smooth" });
         $("lkResult").innerHTML = "";
       } else {
-        showError(ERR_KEY[res && res.code] || null, (res && res.message) || "저장하지 못했어요. 잠시 후 다시 눌러 주세요.");
+        showError(ERR_KEY[res && res.code] || null, (res && res.message) || "저장하지 못했습니다. 잠시 후 다시 시도해 주십시오.");
       }
     }).catch(function () {
-      showError(null, "연결이 불안정해요. 잠시 후 다시 눌러 주세요.");
+      showError(null, "연결이 원활하지 않습니다. 잠시 후 다시 시도해 주십시오.");
     }).then(function () { btn.disabled = false; btn.textContent = label; });
   });
 
@@ -470,11 +470,11 @@ var CONFIG = {
   $("lkBtn").addEventListener("click", function () {
     var name = $("lkName").value.trim(), tail = $("lkTail").value.replace(/\D/g, "");
     $("lkError").textContent = ""; $("lkResult").innerHTML = "";
-    if (!name || tail.length !== 4) { $("lkError").textContent = "이름과 전화번호 뒤 4자리를 입력해 주세요."; return; }
+    if (!name || tail.length !== 4) { $("lkError").textContent = "이름과 전화번호 뒤 4자리를 입력해 주십시오."; return; }
     var btn = $("lkBtn");
     btn.disabled = true; btn.textContent = "찾는 중…";
     api({ action: "lookup", name: name, tail: tail }).then(function (res) {
-      if (!res || !res.ok) { $("lkError").textContent = (res && res.message) || "확인하지 못했어요."; return; }
+      if (!res || !res.ok) { $("lkError").textContent = (res && res.message) || "확인하지 못했습니다."; return; }
       found = res.entries;
       $("lkResult").innerHTML = found.map(function (x, i) {
         var times = [x.weekdayDays.length ? "평일 " + join(x.weekdayDays) + " · " + join(x.weekdaySlots) : "", x.weekendDays.length ? "주말 " + join(x.weekendDays) + " · " + join(x.weekendSlots) : ""].filter(Boolean).join("\n");
@@ -494,7 +494,7 @@ var CONFIG = {
           '</dl><button class="btn line" type="button" data-edit="' + i + '">이 내용 수정하기</button></div>';
       }).join("");
     }).catch(function () {
-      $("lkError").textContent = "연결이 불안정해요. 잠시 후 다시 눌러 주세요.";
+      $("lkError").textContent = "연결이 원활하지 않습니다. 잠시 후 다시 시도해 주십시오.";
     }).then(function () { btn.disabled = false; btn.textContent = "신청 내용 확인"; });
   });
 
@@ -505,10 +505,10 @@ var CONFIG = {
     var x = found[+b.getAttribute("data-edit")];
     mode = "update";
     $("name").value = x.name; $("name").readOnly = true;
-    $("phone").value = ""; $("phone").placeholder = "신청할 때 쓴 번호 전체 (뒤 4자리 " + x.phoneTail + ")";
+    $("phone").value = ""; $("phone").placeholder = "신청 시 입력한 번호 전체 (뒤 4자리 " + x.phoneTail + ")";
     $("region").value = x.region; $("area").value = x.area;
     setChecks("gender", [x.gender]); setChecks("age", [x.age]);
-    $("email").value = ""; $("email").placeholder = "바꾸지 않으려면 비워 두세요 (지금: " + x.email + ")";
+    $("email").value = ""; $("email").placeholder = "변경하지 않으려면 비워 두십시오 (현재: " + x.email + ")";
     $("moimId").value = x.moimId;
     setChecks("weekdayDays", x.weekdayDays); setChecks("weekdaySlots", x.weekdaySlots);
     setChecks("weekendDays", x.weekendDays); setChecks("weekendSlots", x.weekendSlots);
